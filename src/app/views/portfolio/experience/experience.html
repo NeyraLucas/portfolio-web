@@ -5,75 +5,32 @@
             Experiencia laboral
         </h2>
     </div>
+
     <div class="flex flex-col gap-6">
+        @for (exp of experiences; track exp.title) {
         <div
             class="group relative flex flex-col gap-4 rounded-xl bg-surface-dark border border-[#2a2a2a] p-6 transition-all hover:border-primary/50 hover:shadow-[0_4px_20px_rgba(0,0,0,0.4)] md:flex-row">
             <div class="flex flex-col md:w-1/4">
-                <span class="text-primary font-bold text-lg">2022 — Present</span>
-                <h3 class="text-white font-bold text-xl mt-1">Senior Frontend Engineer</h3>
-                <p class="text-gray-400 text-sm mt-1">TechFlow Systems</p>
+                <span class="text-primary font-bold text-lg">{{ exp.period }}</span>
+                <h3 class="text-white font-bold text-xl mt-1">{{ exp.title }}</h3>
+                <p class="text-gray-400 text-sm mt-1">{{ exp.company }}</p>
             </div>
+
             <div class="md:w-3/4">
                 <p class="text-gray-300 mb-4 leading-relaxed">
-                    Leading the frontend development of the company's flagship SaaS product. Spearheaded the migration
-                    from a legacy codebase to Next.js, resulting in a 40% improvement in load times. Mentoring junior
-                    developers and establishing code quality standards.
+                    {{ exp.description }}
                 </p>
+
                 <div class="flex flex-wrap gap-2">
+                    @for (tech of exp.technologies; track tech) {
                     <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">React</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">TypeScript</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">GraphQL</span>
+                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">
+                        {{ tech }}
+                    </span>
+                    }
                 </div>
             </div>
         </div>
-        <div
-            class="group relative flex flex-col gap-4 rounded-xl bg-surface-dark border border-[#2a2a2a] p-6 transition-all hover:border-primary/50 hover:shadow-[0_4px_20px_rgba(0,0,0,0.4)] md:flex-row">
-            <div class="flex flex-col md:w-1/4">
-                <span class="text-primary font-bold text-lg">2019 — 2022</span>
-                <h3 class="text-white font-bold text-xl mt-1">Frontend Developer</h3>
-                <p class="text-gray-400 text-sm mt-1">Creative Pulse Agency</p>
-            </div>
-            <div class="md:w-3/4">
-                <p class="text-gray-300 mb-4 leading-relaxed">
-                    Developed high-fidelity, interactive websites for diverse clients ranging from startups to Fortune
-                    500 companies. Collaborated closely with designers to implement pixel-perfect UIs with complex
-                    animations using GSAP and Framer Motion.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">Vue.js</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">GSAP</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">SCSS</span>
-                </div>
-            </div>
-        </div>
-        <div
-            class="group relative flex flex-col gap-4 rounded-xl bg-surface-dark border border-[#2a2a2a] p-6 transition-all hover:border-primary/50 hover:shadow-[0_4px_20px_rgba(0,0,0,0.4)] md:flex-row">
-            <div class="flex flex-col md:w-1/4">
-                <span class="text-primary font-bold text-lg">2017 — 2019</span>
-                <h3 class="text-white font-bold text-xl mt-1">Junior Web Developer</h3>
-                <p class="text-gray-400 text-sm mt-1">StartUp Inc.</p>
-            </div>
-            <div class="md:w-3/4">
-                <p class="text-gray-300 mb-4 leading-relaxed">
-                    Contributed to the development of internal tools and client-facing dashboards. Responsible for
-                    responsive layout implementation and bug fixing. Gained proficiency in modern JavaScript frameworks
-                    and version control workflows.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">JavaScript</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">HTML/CSS</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300 group-hover:border-primary/30 transition-colors">Bootstrap</span>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </section>
