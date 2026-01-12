@@ -4,92 +4,57 @@
             <span class="w-2 h-8 bg-primary rounded-full block"></span>
             Featured Projects
         </h2>
-        <a class="text-sm text-primary font-medium hover:text-white transition-colors" href="#">View All -&gt;</a>
+
+        <!-- <a class="text-sm text-primary font-medium hover:text-white transition-colors" href="#">
+            View All ->
+        </a> -->
     </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (project of projects; track project.title) {
         <div
             class="group flex flex-col rounded-xl bg-surface-dark border border-[#2a2a2a] overflow-hidden transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]">
-            <div class="aspect-video w-full bg-cover bg-center relative"
-                data-alt="Dashboard interface with data visualization charts and graphs"
-                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBk0peGXxltVlQK7qD16x-N4WAcZYYCi4wR_q7kJ5g4k5k_Sa0D9j-MZBBBVAhi5SwNZXG_I4XdQ4pd-GR-L-jQ2DKzJYaleNgtEl6zXNzFQlzhpLHnYOKl6SxBArZem_vNCYkFQzRN6pIUhMn57NVqdFgUuPLt5D5UuBSxvK27WiMFo2dGpfI0zSIM07oCAZXQTD88xkzOP8B7UBOwjZdX6cHuNPkbfSIkBFZfZLZHK6rJYXGY8AL1hQIRBbTRRnK8KLXYsX3GK1yg");'>
+            <div class="aspect-video w-full bg-cover bg-center relative" [attr.data-alt]="project.imageAlt"
+                [style.background-image]="'url(' + project.image + ')'">
                 <div
                     class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 backdrop-blur-[2px]">
-                    <button class="bg-primary text-white p-2 rounded-full hover:bg-red-600" title="View Code">
+                    @if (project.codeUrl) {
+                    <button class="bg-primary text-white p-2 rounded-full hover:bg-red-600" title="View Code"
+                        (click)="openUrl(project.codeUrl)">
                         <span class="material-symbols-outlined text-sm">code</span>
                     </button>
-                    <button class="bg-white text-black p-2 rounded-full hover:bg-gray-200" title="Live Demo">
-                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    }
+
+                    @if (project.demoUrl) {
+                    <button class="bg-white text-black p-2 rounded-full hover:bg-gray-200" title="Live Demo"
+                        (click)="openUrl(project.demoUrl)">
+                        <span class="material-symbols-outlined text-sm">
+                            open_in_new
+                        </span>
                     </button>
+                    }
                 </div>
             </div>
+
             <div class="p-5 flex flex-col flex-1">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">Analytics
-                    Dashboard</h3>
-                <p class="text-sm text-gray-400 mb-4 flex-1">A comprehensive data visualization dashboard built for SaaS
-                    metrics monitoring with real-time updates.</p>
-                <div class="flex gap-2 flex-wrap">
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">React</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">D3.js</span>
-                </div>
-            </div>
-        </div>
-        <div
-            class="group flex flex-col rounded-xl bg-surface-dark border border-[#2a2a2a] overflow-hidden transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]">
-            <div class="aspect-video w-full bg-cover bg-center relative"
-                data-alt="Mobile application interface for cryptocurrency tracking dark mode"
-                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtkCjGodhw05nlrJU9F6TjcDdSPPzv0Zb0QarDMSS0zKqUw2fd6f5H2MCoSVmtqxcOIVy6lOs_3sQ6QkRyFLLMum1dj7zbnr4UMpsTVaurDF4a57ks1YJigNpWfUksFsu33bPLPfLIHh3YjN1R0QMynBkGm-0Ngb-vkqlGvBwOLaEuf9BQQ12XsullIIKke0tyFtjnmIDRAFTJLBpyaEB3zAFR1eIlsoOr4M_sHB1SNaqJ737sDWamGwDlQ8UzTKA7gryS3B09taLj");'>
-                <div
-                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 backdrop-blur-[2px]">
-                    <button class="bg-primary text-white p-2 rounded-full hover:bg-red-600" title="View Code">
-                        <span class="material-symbols-outlined text-sm">code</span>
-                    </button>
-                    <button class="bg-white text-black p-2 rounded-full hover:bg-gray-200" title="Live Demo">
-                        <span class="material-symbols-outlined text-sm">open_in_new</span>
-                    </button>
-                </div>
-            </div>
-            <div class="p-5 flex flex-col flex-1">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">Crypto Tracker
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                    {{ project.title }}
                 </h3>
-                <p class="text-sm text-gray-400 mb-4 flex-1">Real-time cryptocurrency tracking application featuring
-                    market trends, wallet integration, and alerts.</p>
+
+                <p class="text-sm text-gray-400 mb-4 flex-1">
+                    {{ project.description }}
+                </p>
+
                 <div class="flex gap-2 flex-wrap">
+                    @for (tech of project.technologies; track tech) {
                     <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">Vue.js</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">API</span>
+                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">
+                        {{ tech }}
+                    </span>
+                    }
                 </div>
             </div>
         </div>
-        <div
-            class="group flex flex-col rounded-xl bg-surface-dark border border-[#2a2a2a] overflow-hidden transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]">
-            <div class="aspect-video w-full bg-cover bg-center relative"
-                data-alt="Sleek modern website landing page design on a laptop screen"
-                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxXmyQZBSLFGhhoP0sB135WLtK85TEBxYLAFa4VT2PRonhzyyAzFs3LUQFcH5rKS5n6QgjfD-TNQ45wYKh5Pl8FDhkLF64fdI1qQWZanWcLTa7f07tgRK4Ohx7nepWTuJBRQg3K64tGyY8KXDnS7-luBqk5gX7PtQtQB9Tk-i4Y7XQZwSOaqlcmu6VBnVpsxPFoX4BPxIZQqkSZqaeDgQiJ7AAx4wNLTR9iFAwBx-215fObmKxJSGa9eiyeovOzyqzxU4A2P7CxOqj");'>
-                <div
-                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 backdrop-blur-[2px]">
-                    <button class="bg-primary text-white p-2 rounded-full hover:bg-red-600" title="View Code">
-                        <span class="material-symbols-outlined text-sm">code</span>
-                    </button>
-                    <button class="bg-white text-black p-2 rounded-full hover:bg-gray-200" title="Live Demo">
-                        <span class="material-symbols-outlined text-sm">open_in_new</span>
-                    </button>
-                </div>
-            </div>
-            <div class="p-5 flex flex-col flex-1">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">Agency Site
-                </h3>
-                <p class="text-sm text-gray-400 mb-4 flex-1">A highly interactive promotional site for a digital agency
-                    with WebGL effects and smooth scrolling.</p>
-                <div class="flex gap-2 flex-wrap">
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">Three.js</span>
-                    <span
-                        class="text-[10px] font-medium px-2 py-1 bg-[#221111] border border-[#333] rounded text-gray-300">GSAP</span>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </section>
